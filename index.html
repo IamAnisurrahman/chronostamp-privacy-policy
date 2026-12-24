@@ -89,7 +89,7 @@
     <div class="badge">Privacy Policy</div>
     <h1>ChronoStamp</h1>
     <div class="meta">
-      Package ID: <code>com.chronostamp.ark</code> &nbsp;•&nbsp; Effective Date: December 5, 2026
+      Package ID: <code>com.chronostamp.ark</code> &nbsp;•&nbsp; Effective Date: December 5, 2026 &nbsp;•&nbsp; Last Updated: December 24, 2026
     </div>
 
     <p>
@@ -118,6 +118,11 @@
         device.
       </li>
       <li>
+        <strong>Cached Map Snapshots:</strong> When the optional Mini-Map corner stamp is enabled,
+        rendered map images are temporarily cached inside the App's private cache folder for
+        offline reuse and are automatically pruned over time.
+      </li>
+      <li>
         <strong>Zero Broad Storage Access:</strong> When you import a company logo or select an
         existing photo to stamp, ChronoStamp uses the system Android Photo Picker. The App only
         receives access to the specific image you choose.
@@ -137,8 +142,9 @@
       <li>
         <strong>Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code> — Optional):</strong>
         Used solely while the App is in the foreground to read your GPS coordinates, altitude,
-        speed, and accuracy so they can be stamped onto your media and written to photo EXIF
-        metadata. The App never accesses your location in the background.
+        speed, and accuracy so they can be stamped onto your media, written to photo EXIF metadata,
+        and—only if you enable it—centered on the optional Mini-Map corner stamp. The App never
+        accesses your location in the background.
       </li>
       <li>
         <strong>Motion &amp; Orientation Sensors:</strong> Used on-device to display compass
@@ -152,25 +158,52 @@
               (such as Google, Cloudflare, or NTP Pool).</li>
           <li>Convert your GPS coordinates into a human-readable street address using Android's
               built-in Geocoder service.</li>
+          <li>Fetch vector map tiles for the area around your location when you optionally enable
+              the <strong>Mini-Map corner stamp</strong>.</li>
         </ul>
       </li>
     </ul>
 
     <h2>4. Third-Party Services</h2>
     <p>
-      To provide network-synchronized time and street address lookups, your device communicates
-      directly with public NTP/HTTPS time servers and Google Play Services / Android Location &amp;
-      Geocoder services. These requests are governed by the respective service providers' privacy
-      policies (for example, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).
-      ChronoStamp never uploads your photos, videos, custom notes, or logos to any third party.
+      To provide optional online features, your device communicates directly with the following
+      services—no personal accounts, advertising identifiers, or media files are ever sent to them:
+    </p>
+    <ul>
+      <li>
+        <strong>Public NTP / HTTPS Time Servers:</strong> Used to verify accurate UTC network time.
+        You can disable network time sync anytime in Settings.
+      </li>
+      <li>
+        <strong>Google Play Services &amp; Android Geocoder:</strong> Used for foreground location
+        access, street address lookups, optional in-app update checks, and in-app review prompts.
+        Governed by the
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+      </li>
+      <li>
+        <strong>OpenFreeMap &amp; OpenStreetMap Data (Optional Mini-Map):</strong> When you turn
+        on the Mini-Map corner stamp, the App requests public vector map tiles covering the area
+        around your coordinates from
+        <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>
+        (data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>)
+        and renders them locally on your device using the open-source <strong>MapLibre</strong>
+        engine. No account or personal identifier is attached to these requests, and you can turn
+        the Mini-Map off anytime in Settings. Standard server request logs (such as IP address) are
+        governed by the respective provider policies (see the
+        <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap Foundation Privacy Policy</a>).
+      </li>
+    </ul>
+    <p>
+      ChronoStamp never uploads your photos, videos, custom notes, or company logos to any third
+      party.
     </p>
 
     <h2>5. Data Retention &amp; Deletion</h2>
     <p>
       Because all data remains on your device, you have full control over it at all times. You can
       delete individual photos or videos inside the App's gallery or your device's Photos app,
-      delete custom profiles or logos in <em>Stamp Studio</em>, or uninstall the App to remove all
-      locally stored preferences and profile logos.
+      delete custom profiles or logos in <em>Stamp Settings</em>, clear the App cache to remove
+      cached map snapshots, or uninstall the App to remove all locally stored data.
     </p>
 
     <h2>6. Children's Privacy</h2>
@@ -182,7 +215,7 @@
     <h2>7. Changes to This Policy</h2>
     <p>
       We may update this Privacy Policy from time to time if new features are added. Any changes
-      will be posted on this page with an updated effective date.
+      will be posted on this page with an updated <em>Last Updated</em> date.
     </p>
 
     <h2>8. Contact Us</h2>
@@ -194,7 +227,7 @@
     </p>
 
     <footer>
-      &copy; 2026 ChronoStamp. All rights reserved.
+      &copy; 2026 ChronoStamp. All rights reserved. &nbsp;•&nbsp; Map data &copy; OpenStreetMap contributors via OpenFreeMap.
     </footer>
   </main>
 </body>
